@@ -1,0 +1,57 @@
+// MortarAndPestle, modified 2026-12-21. AI-generated changes to panthuncia’s CACO Patcher (GPLv3).
+using Mutagen.Bethesda.Skyrim;
+using Mutagen.Bethesda.Plugins;
+using Mutagen.Bethesda.Plugins.Order;
+using Mutagen.Bethesda.Plugins.Records;
+
+namespace CACO_Patcher.Utilities {
+    public static class LoadOrderUtilities {
+        public static ISkyrimModGetter? getModByFileName(this ILoadOrder<IModListing<ISkyrimModGetter>> LoadOrder, string name) {
+            try {
+                return LoadOrder[LoadOrder.Keys.Where(x => string.Equals((string)x.FileName, name, StringComparison.OrdinalIgnoreCase)).ToList().First()].Mod;
+            } catch (InvalidOperationException){
+                if (name.Equals(Program.GetBaseModName())) {
+                    Console.WriteLine("ESP not found: " + name + ". CACO, is not enabled.");
+                }
+                else {
+                    Console.WriteLine("ESP not found: " + name + ". This means you have missing masters.");
+                }
+                throw;
+            }
+        }
+        public static (List<String>, List<ISkyrimModGetter>) getModsFromMasterIncludingMaster(this ILoadOrder<IModListing<ISkyrimModGetter>> LoadOrder, String masterName, ISkyrimModGetter master) {
+            List<ISkyrimModGetter> modsToPatch = new();
+            List<String> modNames = new();
+            modsToPatch.Add(master);
+            modNames.Add(masterName);
+            foreach (ModKey modName in LoadOrder.Keys.ToList()) {
+                var mod = LoadOrder[modName].Mod;
+                if (mod is not null)
+                    foreach (IMasterReferenceGetter currentMaster in mod.MasterReferences) {
+                        //list mods that inherit from master
+                        if (currentMaster.Master.ToString().Equals(masterName, StringComparison.OrdinalIgnoreCase) && !(modName.ToString().ToLower().Equals("synthesis.esp") || modName.ToString().ToLower().Equals("requiem for the indifferent.esp"))) {
+                            modsToPatch.Add(mod);
+                            modNames.Add(modName.ToString());
+                        }
+                    }
+            }
+            return (modNames, modsToPatch);
+        }
+        public static (List<String>, List<ISkyrimModGetter>) getModsFromMaster(this ILoadOrder<IModListing<ISkyrimModGetter>> LoadOrder, String masterName, ISkyrimModGetter master) {
+            List<ISkyrimModGetter> modsToPatch = new();
+            List<String> modNames = new();
+            foreach (ModKey modName in LoadOrder.Keys.ToList()) {
+                var mod = LoadOrder[modName].Mod;
+                if (mod is not null)
+                    foreach (IMasterReferenceGetter currentMaster in mod.MasterReferences) {
+                        //list mods that inherit from master
+                        if (currentMaster.Master.ToString().Equals(masterName, StringComparison.OrdinalIgnoreCase) && !(modName.ToString().ToLower().Equals("synthesis.esp") || modName.ToString().ToLower().Equals("requiem for the indifferent.esp"))) {
+                            modsToPatch.Add(mod);
+                            modNames.Add(modName.ToString());
+                        }
+                    }
+            }
+            return (modNames, modsToPatch);
+        }
+    }
+}
