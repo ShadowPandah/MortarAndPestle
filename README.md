@@ -26,3 +26,10 @@ The patcher considers CACO and plugins that directly name it as a master. It exc
 [Panthuncia’s CACO Patcher at commit 1c37e40](https://github.com/panthuncia/CACO_Patcher/tree/1c37e40a1b6121cc2d94088076dbacdac9bea550) is the upstream source. This derivative is distributed under the [GNU General Public License version 3](LICENSE.txt). The source code, license text and build files accompany it. No game files or CACO assets are included.
 
 Changes dated 21 December 2026 cover the host and dependency checks in `Program.cs`, case-insensitive master matching and exception handling in `LoadOrderUtilities.cs`, and non-null list handling in `LeveledListUtilities.cs`. Build from the repository root with `dotnet build MortarAndPestle.sln -c Release`. Compilation and metadata checks alone cannot establish gameplay compatibility.
+
+## Contributors
+
+- [ShadowPandah](https://github.com/ShadowPandah) chose the compatibility goals and maintains this project.
+- [OpenAI Codex](https://github.com/codex) contributed the AI-generated adaptation, build checks and documentation.
+
+The linked mods and upstream tools belong to their respective authors.
