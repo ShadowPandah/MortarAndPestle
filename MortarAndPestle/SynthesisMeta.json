@@ -1,0 +1,13 @@
+{
+  "Nickname": "MortarAndPestle",
+  "Visibility": "Visible",
+  "OneLineDescription": "Merge selected Complete Alchemy & Cooking Overhaul records.",
+  "LongDescription": "A configurable Skyrim Special Edition compatibility patcher based on panthuncia’s CACO Patcher. Select individual record categories in Synthesis. Includes AI-generated changes to validation and packaging.",
+  "PreferredAutoVersioning": "Default",
+  "RequiredMods": [
+    "Complete Alchemy & Cooking Overhaul.esp"
+  ],
+  "TargetedReleases": [
+    "SkyrimSE"
+  ]
+}
